@@ -1,0 +1,952 @@
+<div
+  class="export-wrapper"
+  style="
+    width: 1440px;
+    min-height: 812px;
+    position: relative;
+    font-family: var(--font-family-body);
+    background-color: var(--background);
+  "
+>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&family=Geist:wght@100;200;300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@100;200;300;400;500;600;700&family=IBM+Plex+Sans:wght@100;200;300;400;500;600;700&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:wght@200;300;400;500;600;700;800;900&family=PT+Serif:wght@400;700&family=Roboto+Slab:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&family=Shantell+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <html>
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Elegant Dresses</title>
+      <style id="global-styles">
+        :root {
+          --font-family-body: "Inter", sans-serif;
+        }
+        * {
+          box-sizing: border-box;
+        }
+        .export-wrapper {
+          margin: 0;
+          font-family: var(--font-family-body);
+          background-color: var(--background);
+          color: var(--foreground);
+        }
+        .container {
+          width: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 24px;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        p {
+          margin: 0;
+        }
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          height: 48px;
+          padding: 0 32px;
+          border-radius: var(--radius-md);
+          font-weight: 500;
+          font-size: 15px;
+          cursor: pointer;
+          text-decoration: none;
+          transition: opacity 0.2s;
+          white-space: nowrap;
+        }
+        .btn-primary {
+          background-color: var(--primary);
+          color: var(--primary-foreground);
+          border: none;
+        }
+        .btn-secondary {
+          background-color: transparent;
+          color: var(--primary);
+          border: 1px solid var(--primary);
+        }
+        .btn-outline-light {
+          background-color: rgba(255, 255, 255, 0.9);
+          color: var(--foreground);
+          border: none;
+        }
+        .section-title {
+          font-size: 32px;
+          font-weight: 600;
+          text-align: center;
+          margin-bottom: 16px;
+        }
+        .section-subtitle {
+          font-size: 16px;
+          color: var(--muted-foreground);
+          text-align: center;
+          max-width: 600px;
+          margin: 0 auto 64px auto;
+          line-height: 1.6;
+        }
+      </style>
+
+      <style id="nav-styles">
+        .navbar {
+          height: 80px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          position: sticky;
+          top: 0;
+          background-color: var(--background);
+          z-index: 1000;
+          border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+          font-size: 24px;
+          font-weight: 700;
+          color: var(--primary);
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .nav-links {
+          display: flex;
+          gap: 32px;
+        }
+        .nav-link {
+          color: var(--foreground);
+          text-decoration: none;
+          font-size: 15px;
+          font-weight: 500;
+        }
+        .nav-actions {
+          display: flex;
+          gap: 16px;
+        }
+      </style>
+
+      <style id="hero-styles">
+        .hero {
+          position: relative;
+          height: 700px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          background-color: var(--muted);
+          overflow: hidden;
+        }
+        .hero-bg {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          opacity: 0.8;
+        }
+        .hero-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4));
+        }
+        .hero-content {
+          position: relative;
+          z-index: 2;
+          color: white;
+          max-width: 800px;
+          padding: 0 24px;
+        }
+        .hero h1 {
+          font-size: 56px;
+          font-weight: 700;
+          margin-bottom: 24px;
+          line-height: 1.1;
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .hero p {
+          font-size: 20px;
+          margin-bottom: 40px;
+          opacity: 0.95;
+        }
+        .hero-buttons {
+          display: flex;
+          gap: 16px;
+          justify-content: center;
+        }
+      </style>
+
+      <style id="about-styles">
+        .about-section {
+          padding: 100px 0;
+          background-color: var(--background);
+        }
+        .about-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 64px;
+          align-items: center;
+        }
+        .about-image {
+          width: 100%;
+          border-radius: var(--radius-lg);
+          height: 400px;
+          object-fit: cover;
+        }
+        .about-text h2 {
+          font-size: 36px;
+          font-weight: 700;
+          margin-bottom: 24px;
+          color: var(--primary);
+        }
+        .about-text p {
+          font-size: 16px;
+          color: var(--muted-foreground);
+          line-height: 1.6;
+          margin-bottom: 24px;
+        }
+        .about-features {
+          display: flex;
+          gap: 24px;
+          margin-top: 32px;
+        }
+        .about-feature {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .about-feature span {
+          font-weight: 600;
+          font-size: 14px;
+        }
+      </style>
+
+      <style id="services-styles">
+        .services-section {
+          padding: 100px 0;
+          background-color: var(--secondary);
+        }
+        .services-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 32px;
+        }
+        .service-card {
+          background-color: var(--card);
+          padding: 32px 24px;
+          border-radius: var(--radius-lg);
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .service-icon {
+          width: 48px;
+          height: 48px;
+          background-color: var(--secondary);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--primary);
+          margin-bottom: 8px;
+        }
+        .service-title {
+          font-size: 18px;
+          font-weight: 600;
+          color: var(--card-foreground);
+        }
+        .service-desc {
+          font-size: 14px;
+          color: var(--muted-foreground);
+          line-height: 1.5;
+        }
+      </style>
+
+      <style id="collection-styles">
+        .collection-section {
+          padding: 100px 0;
+          background-color: var(--background);
+        }
+        .collection-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 32px;
+          margin-bottom: 48px;
+        }
+        .dress-card {
+          border-radius: var(--radius-lg);
+          overflow: hidden;
+          border: 1px solid var(--border);
+          background-color: var(--card);
+          transition: transform 0.2s;
+        }
+        .dress-image {
+          width: 100%;
+          height: 400px;
+          object-fit: cover;
+          background-color: var(--muted);
+        }
+        .dress-info {
+          padding: 24px;
+        }
+        .dress-name {
+          font-size: 18px;
+          font-weight: 600;
+          margin-bottom: 8px;
+        }
+        .dress-desc {
+          font-size: 14px;
+          color: var(--muted-foreground);
+          margin-bottom: 0;
+        }
+      </style>
+
+      <style id="status-styles">
+        .status-section {
+          padding: 80px 0;
+          background-color: var(--primary);
+          color: var(--primary-foreground);
+          text-align: center;
+        }
+        .status-container {
+          max-width: 600px;
+          margin: 0 auto;
+        }
+        .status-title {
+          font-size: 32px;
+          font-weight: 700;
+          margin-bottom: 16px;
+        }
+        .status-desc {
+          font-size: 16px;
+          opacity: 0.9;
+          margin-bottom: 32px;
+        }
+        .status-form {
+          display: flex;
+          gap: 12px;
+          background: white;
+          padding: 8px;
+          border-radius: var(--radius-md);
+        }
+        .status-input {
+          flex: 1;
+          border: none;
+          padding: 0 16px;
+          font-size: 16px;
+          outline: none;
+          color: var(--foreground);
+        }
+        .status-btn {
+          background-color: var(--primary);
+          color: var(--primary-foreground);
+          border: none;
+          padding: 12px 24px;
+          border-radius: var(--radius-sm);
+          font-weight: 600;
+          cursor: pointer;
+        }
+      </style>
+
+      <style id="why-styles">
+        .why-section {
+          padding: 100px 0;
+          background-color: var(--background);
+        }
+        .why-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 48px;
+        }
+        .why-item {
+          display: flex;
+          gap: 20px;
+          align-items: flex-start;
+        }
+        .why-icon {
+          flex-shrink: 0;
+          width: 48px;
+          height: 48px;
+          background-color: var(--secondary);
+          border-radius: var(--radius-md);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--primary);
+        }
+        .why-content h4 {
+          font-size: 18px;
+          font-weight: 600;
+          margin-bottom: 8px;
+        }
+        .why-content p {
+          font-size: 15px;
+          color: var(--muted-foreground);
+          line-height: 1.5;
+        }
+      </style>
+
+      <style id="footer-styles">
+        .footer {
+          background-color: var(--secondary);
+          padding: 80px 0 40px 0;
+          border-top: 1px solid var(--border);
+        }
+        .footer-grid {
+          display: grid;
+          grid-template-columns: 2fr 1fr 1fr;
+          gap: 64px;
+          margin-bottom: 64px;
+        }
+        .footer-brand h3 {
+          font-size: 24px;
+          font-weight: 700;
+          color: var(--primary);
+          margin-bottom: 16px;
+        }
+        .footer-brand p {
+          font-size: 15px;
+          color: var(--muted-foreground);
+          max-width: 300px;
+          line-height: 1.6;
+        }
+        .footer-col h4 {
+          font-size: 16px;
+          font-weight: 600;
+          margin-bottom: 24px;
+          color: var(--foreground);
+        }
+        .footer-links {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .footer-link {
+          text-decoration: none;
+          color: var(--muted-foreground);
+          font-size: 14px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .social-links {
+          display: flex;
+          gap: 16px;
+          margin-top: 24px;
+        }
+        .social-icon {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background-color: var(--background);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--foreground);
+        }
+        .footer-bottom {
+          text-align: center;
+          padding-top: 32px;
+          border-top: 1px solid var(--border);
+          color: var(--muted-foreground);
+          font-size: 14px;
+        }
+      </style>
+    </head>
+    <body>
+      <nav class="navbar">
+        <div
+          class="container"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <a href="#" class="nav-logo">
+            <div
+              style="
+                width: 24px;
+                height: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <iconify-icon
+                icon="lucide:gem"
+                style="font-size: 24px; color: var(--primary)"
+              ></iconify-icon>
+            </div>
+            LUMIÈRE
+          </a>
+          <div class="nav-links">
+            <a href="#" class="nav-link" data-media-type="banani-button"
+              >Home</a
+            >
+            <a href="#" class="nav-link" data-media-type="banani-button"
+              >Collection</a
+            >
+            <a href="#" class="nav-link" data-media-type="banani-button"
+              >Services</a
+            >
+            <a href="#" class="nav-link" data-media-type="banani-button"
+              >About</a
+            >
+          </div>
+          <div class="nav-actions">
+            <a
+              href="#"
+              class="btn btn-primary"
+              data-media-type="banani-button"
+              style="height: 40px; font-size: 14px"
+              >Book Appointment</a
+            >
+          </div>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <img
+          class="hero-bg"
+          src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&amp;w=2800&amp;auto=format&amp;fit=crop"
+          alt="Elegant formal dress"
+          data-aspect-ratio="16:9"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1>Elegant Dresses for Your Most Special Moments</h1>
+          <p>
+            Design, tailoring, and rental of exclusive dresses for unforgettable
+            events.
+          </p>
+          <div class="hero-buttons">
+            <button
+              class="btn btn-primary"
+              data-media-type="banani-button"
+              style="background: white; color: var(--primary)"
+            >
+              View Collection
+            </button>
+            <button
+              class="btn btn-outline-light"
+              data-media-type="banani-button"
+              style="
+                background: transparent;
+                border: 1px solid white;
+                color: white;
+              "
+            >
+              Check Rental Status
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="about-section">
+        <div class="container">
+          <div class="about-grid">
+            <img
+              src="https://images.unsplash.com/photo-1596704017232-a56c4d87df8d?q=80&amp;w=2000&amp;auto=format&amp;fit=crop"
+              alt="Seamstress working"
+              class="about-image"
+              data-aspect-ratio="4:3"
+            />
+            <div class="about-text">
+              <h2>Crafting Confidence Through Elegance</h2>
+              <p>
+                With over 15 years of experience in high-fashion tailoring, we
+                believe every woman deserves to feel exceptional on her special
+                day. Our dedicated team combines traditional craftsmanship with
+                modern design sensibilities to offer both exclusive rentals and
+                custom-made pieces.
+              </p>
+              <p>
+                We pride ourselves on personalized attention, ensuring every fit
+                is perfect and every fabric meets the highest standards of
+                quality and comfort.
+              </p>
+              <div class="about-features">
+                <div class="about-feature">
+                  <div
+                    style="
+                      width: 24px;
+                      height: 24px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                    "
+                  >
+                    <iconify-icon
+                      icon="lucide:star"
+                      style="font-size: 24px; color: var(--primary)"
+                    ></iconify-icon>
+                  </div>
+                  <span>Exclusive Designs</span>
+                </div>
+                <div class="about-feature">
+                  <div
+                    style="
+                      width: 24px;
+                      height: 24px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                    "
+                  >
+                    <iconify-icon
+                      icon="lucide:heart"
+                      style="font-size: 24px; color: var(--primary)"
+                    ></iconify-icon>
+                  </div>
+                  <span>Personal Care</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-section">
+        <div class="container">
+          <h2 class="section-title">Our Services</h2>
+          <p class="section-subtitle">
+            Comprehensive solutions for your formal wear needs, from rental to
+            restoration.
+          </p>
+
+          <div class="services-grid">
+            <div class="service-card">
+              <div class="service-icon">
+                <iconify-icon
+                  icon="lucide:shopping-bag"
+                  style="font-size: 24px; color: currentColor"
+                ></iconify-icon>
+              </div>
+              <div class="service-title">Dress Rental</div>
+              <div class="service-desc">
+                Access our curated collection of designer gowns for a fraction
+                of the retail price.
+              </div>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">
+                <iconify-icon
+                  icon="lucide:scissors"
+                  style="font-size: 24px; color: currentColor"
+                ></iconify-icon>
+              </div>
+              <div class="service-title">Custom Tailoring</div>
+              <div class="service-desc">
+                Bespoke designs created from scratch to match your exact
+                measurements and vision.
+              </div>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">
+                <iconify-icon
+                  icon="lucide:ruler"
+                  style="font-size: 24px; color: currentColor"
+                ></iconify-icon>
+              </div>
+              <div class="service-title">Fitting &amp; Adjustments</div>
+              <div class="service-desc">
+                Professional alterations to ensure your chosen dress fits you
+                perfectly.
+              </div>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">
+                <iconify-icon
+                  icon="lucide:sparkles"
+                  style="font-size: 24px; color: currentColor"
+                ></iconify-icon>
+              </div>
+              <div class="service-title">Garment Care</div>
+              <div class="service-desc">
+                Premium cleaning and maintenance services to preserve delicate
+                fabrics.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="collection-section">
+        <div class="container">
+          <h2 class="section-title">Featured Collection</h2>
+          <p class="section-subtitle">
+            Discover our most popular styles for this season.
+          </p>
+
+          <div class="collection-grid">
+            <div class="dress-card">
+              <img
+                src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&amp;w=2000&amp;auto=format&amp;fit=crop"
+                class="dress-image"
+                alt="Red Evening Gown"
+                data-aspect-ratio="3:4"
+              />
+              <div class="dress-info">
+                <div class="dress-name">Scarlet Evening Gown</div>
+                <p class="dress-desc">Silk chiffon with draped neckline.</p>
+              </div>
+            </div>
+            <div class="dress-card">
+              <img
+                src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&amp;w=2000&amp;auto=format&amp;fit=crop"
+                class="dress-image"
+                alt="Bridal Dress"
+                data-aspect-ratio="3:4"
+              />
+              <div class="dress-info">
+                <div class="dress-name">Celestial Bridal</div>
+                <p class="dress-desc">Lace embroidery with tulle skirt.</p>
+              </div>
+            </div>
+            <div class="dress-card">
+              <img
+                src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&amp;w=2000&amp;auto=format&amp;fit=crop"
+                class="dress-image"
+                alt="Cocktail Dress"
+                data-aspect-ratio="3:4"
+              />
+              <div class="dress-info">
+                <div class="dress-name">Midnight Cocktail</div>
+                <p class="dress-desc">Velvet bodice with satin finish.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align: center">
+            <button class="btn btn-primary" data-media-type="banani-button">
+              See Full Collection
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-section">
+        <div class="container">
+          <div class="status-container">
+            <h2 class="status-title">Current Rental Status</h2>
+            <p class="status-desc">
+              Already have a reservation? Enter your ID to check your delivery
+              and return dates.
+            </p>
+            <div class="status-form">
+              <input
+                type="text"
+                class="status-input"
+                placeholder="Enter National ID (DNI)"
+              />
+              <button class="status-btn" data-media-type="banani-button">
+                Check Status
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-section">
+        <div class="container">
+          <h2 class="section-title">Why Choose Us</h2>
+          <p class="section-subtitle">
+            We are committed to making your special moments stress-free and
+            beautiful.
+          </p>
+          <div class="why-grid">
+            <div class="why-item">
+              <div class="why-icon">
+                <iconify-icon
+                  icon="lucide:gem"
+                  style="font-size: 24px; color: currentColor"
+                ></iconify-icon>
+              </div>
+              <div class="why-content">
+                <h4>Elegant &amp; Exclusive Designs</h4>
+                <p>
+                  Our collection features unique pieces you won't find anywhere
+                  else, curated from top designers.
+                </p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">
+                <iconify-icon
+                  icon="lucide:clock"
+                  style="font-size: 24px; color: currentColor"
+                ></iconify-icon>
+              </div>
+              <div class="why-content">
+                <h4>On-time Delivery</h4>
+                <p>
+                  We guarantee your dress will be ready and delivered exactly
+                  when you need it, perfectly pressed.
+                </p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">
+                <iconify-icon
+                  icon="lucide:smile"
+                  style="font-size: 24px; color: currentColor"
+                ></iconify-icon>
+              </div>
+              <div class="why-content">
+                <h4>Personalized Service</h4>
+                <p>
+                  Our stylists work one-on-one with you to find the silhouette
+                  that best flatters your style.
+                </p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">
+                <iconify-icon
+                  icon="lucide:tag"
+                  style="font-size: 24px; color: currentColor"
+                ></iconify-icon>
+              </div>
+              <div class="why-content">
+                <h4>Affordable Luxury</h4>
+                <p>
+                  Experience high-end fashion without the high-end price tag
+                  through our flexible rental plans.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <h3>LUMIÈRE</h3>
+              <p>
+                Elevating your style for life's most memorable occasions through
+                sustainable luxury rental and bespoke tailoring.
+              </p>
+              <div class="social-links">
+                <div class="social-icon">
+                  <iconify-icon
+                    icon="lucide:instagram"
+                    style="font-size: 18px; color: currentColor"
+                  ></iconify-icon>
+                </div>
+                <div class="social-icon">
+                  <iconify-icon
+                    icon="lucide:facebook"
+                    style="font-size: 18px; color: currentColor"
+                  ></iconify-icon>
+                </div>
+                <div class="social-icon">
+                  <iconify-icon
+                    icon="lucide:twitter"
+                    style="font-size: 18px; color: currentColor"
+                  ></iconify-icon>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-col">
+              <h4>Contact Us</h4>
+              <div class="footer-links">
+                <div class="footer-link">
+                  <iconify-icon
+                    icon="lucide:map-pin"
+                    style="font-size: 16px; margin-right: 8px"
+                  ></iconify-icon>
+                  123 Fashion Ave, Design District
+                </div>
+                <div class="footer-link">
+                  <iconify-icon
+                    icon="lucide:phone"
+                    style="font-size: 16px; margin-right: 8px"
+                  ></iconify-icon>
+                  +1 (555) 123-4567
+                </div>
+                <div class="footer-link">
+                  <iconify-icon
+                    icon="lucide:mail"
+                    style="font-size: 16px; margin-right: 8px"
+                  ></iconify-icon>
+                  contact@lumiere.com
+                </div>
+                <a
+                  href="#"
+                  class="btn btn-primary"
+                  style="margin-top: 12px; height: 40px; width: fit-content"
+                  data-media-type="banani-button"
+                >
+                  <iconify-icon
+                    icon="lucide:message-circle"
+                    style="font-size: 18px; margin-right: 8px"
+                  ></iconify-icon>
+                  WhatsApp Us
+                </a>
+              </div>
+            </div>
+
+            <div class="footer-col">
+              <h4>Quick Links</h4>
+              <div class="footer-links">
+                <a href="#" class="footer-link">How it Works</a>
+                <a href="#" class="footer-link">Rental Terms</a>
+                <a href="#" class="footer-link">Size Guide</a>
+                <a href="#" class="footer-link">FAQ</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            © 2024 Lumière Dresses. All rights reserved.
+          </div>
+        </div>
+      </footer>
+    </body>
+  </html>
+  <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+  <style>
+    :root {
+      --background: #fff8f6;
+      --foreground: #1f2937;
+      --border: #00000014;
+      --input: #ffffff;
+      --primary: #dfa5b8;
+      --primary-foreground: #ffffff;
+      --secondary: #f6ede8;
+      --secondary-foreground: #6b4b3a;
+      --muted: #f2e9e7;
+      --muted-foreground: #8b8b8b;
+      --success: #dff3e6;
+      --success-foreground: #1f6e3a;
+      --accent: #c9a15a;
+      --accent-foreground: #ffffff;
+      --destructive: #e45d61;
+      --destructive-foreground: #ffffff;
+      --warning: #f9e4c8;
+      --warning-foreground: #7a4f1a;
+      --card: #ffffff;
+      --card-foreground: #1f2937;
+      --sidebar: #fff5f3;
+      --sidebar-foreground: #6b4b3a;
+      --sidebar-primary: #f0d7d9;
+      --sidebar-primary-foreground: #6b2f3a;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-xl: 12px;
+      --font-family-body: Inter;
+    }
+  </style>
+</div>

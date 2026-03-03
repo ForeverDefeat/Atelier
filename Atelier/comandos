@@ -1,0 +1,28 @@
+crear entorno Virtual
+python -m venv virtualEnv
+pip install django mysqlclient
+django-admin startproject atelier .
+
+python manage.py startapp usuarios
+>> python manage.py startapp clientas
+>> python manage.py startapp vestidos
+>> python manage.py startapp alquileres
+>> python manage.py startapp mantenimientos
+
+pip install pillow
+pip install djangorestframework
+pip install django-cors-headers
+
+CREATE DATABASE sistema_alquiler
+backend
+.\virtualEnv\Scripts\activate
+python manage.py runserver
+
+frontend
+cd frontend
+npm run dev
+
+python manage.py createsuperuser
+user Rodrigo
+email rodrigo@example.com
+password Forever30

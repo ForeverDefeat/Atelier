@@ -1,6 +1,7 @@
-from django.urls import path
-from .views import VestidoListAPIView
+from rest_framework.routers import DefaultRouter
+from .views import VestidoViewSet
 
-urlpatterns = [
-    path('vestidos/', VestidoListAPIView.as_view(), name='vestidos-list'),
-]
+router = DefaultRouter()
+router.register(r'vestidos', VestidoViewSet, basename='vestidos')
+
+urlpatterns = router.urls

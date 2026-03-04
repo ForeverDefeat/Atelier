@@ -1,35 +1,23 @@
-import { useEffect, useState } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import axios from "axios";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import CollectionPage from "./pages/CollectionPage";
+import ServicesPage from "./pages/ServicesPage";
+import AboutPage from "./pages/AboutPage";
+import BookingPage from "./pages/BookingPage";
 
-function App() {
-  const [vestidos, setVestidos] = useState([]);
-
-  useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/vestidos/")
-      .then(response => response.json())
-      .then(data => setVestidos(data))
-      .catch(error => console.error("Error:", error));
-  }, []);
-
+export default function App() {
   return (
-    <div style={{ padding: "40px" }}>
-      <h1>Catálogo de Vestidos</h1>
-
-      <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
-        {vestidos.map(vestido => (
-          <div key={vestido.id} style={{ width: "250px" }}>
-            <img
-              src={vestido.imagen}
-              alt={vestido.nombre}
-              style={{ width: "100%", borderRadius: "8px" }}
-            />
-            <h3>{vestido.nombre}</h3>
-            <p>{vestido.descripcion}</p>
-            <strong>S/ {vestido.precio}</strong>
-          </div>
-        ))}
-      </div>
-    </div>
+    <Router>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/collection" element={<CollectionPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/booking" element={<BookingPage />} />
+      </Routes>
+    </Router>
   );
 }
-
-export default App;

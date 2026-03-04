@@ -1,0 +1,53 @@
+
+
+.collection-container {
+  padding: 60px 40px;
+  background: #f8f8f8;
+  min-height: 100vh;
+}
+
+.collection-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: black;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.dress-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.dress-card:hover {
+  transform: translateY(-6px);
+}
+
+.dress-image {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.dress-content {
+  padding: 20px;
+}
+
+.dress-content h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  color: #000;
+}
+
+.dress-content p {
+  font-weight: bold;
+  color: #b76e79;
+}

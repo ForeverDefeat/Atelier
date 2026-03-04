@@ -1,0 +1,52 @@
+@import './variables.css';
+
+.status-section {
+  padding: 80px 0;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  text-align: center;
+}
+
+.status-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.status-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.status-desc {
+  font-size: 16px;
+  opacity: 0.9;
+  margin-bottom: 32px;
+}
+
+.status-form {
+  display: flex;
+  gap: 12px;
+  background: white;
+  padding: 8px;
+  border-radius: var(--radius-md);
+}
+
+.status-input {
+  flex: 1;
+  border: none;
+  padding: 0 16px;
+  font-size: 16px;
+  outline: none;
+  color: var(--foreground);
+}
+
+.status-btn {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+}

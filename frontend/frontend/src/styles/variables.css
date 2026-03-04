@@ -1,0 +1,46 @@
+:root {
+  /* Colores generales */
+  --background: #fff8f6;
+  --foreground: #1f2937;
+  --border: #00000014;
+  --input: #ffffff;
+  --primary: #dfa5b8;
+  --primary-foreground: #ffffff;
+  --secondary: #f6ede8;
+  --secondary-foreground: #6b4b3a;
+  --muted: #f2e9e7;
+  --muted-foreground: #8b8b8b;
+  --success: #dff3e6;
+  --success-foreground: #1f6e3a;
+  --accent: #c9a15a;
+  --accent-foreground: #ffffff;
+  --destructive: #e45d61;
+  --destructive-foreground: #ffffff;
+  --warning: #f9e4c8;
+  --warning-foreground: #7a4f1a;
+
+  /* Tarjetas y secciones */
+  --card: #ffffff;
+  --card-foreground: #1f2937;
+  --sidebar: #fff5f3;
+  --sidebar-foreground: #6b4b3a;
+  --sidebar-primary: #f0d7d9;
+  --sidebar-primary-foreground: #6b2f3a;
+
+  /* Bordes y radios */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* Tipografía */
+  --font-family-body: "Inter", sans-serif;
+}
+
+/* Reset general */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-body);
+}

@@ -18,11 +18,14 @@ backend
 .\virtualEnv\Scripts\activate
 python manage.py runserver
 
-frontend
-cd frontend
-npm run dev
-
 python manage.py createsuperuser
 user Rodrigo
 email rodrigo@example.com
 password Forever30
+
+frontend
+cd frontend
+npm run dev
+npm install react-router-dom
+npm install axios
+

@@ -1,0 +1,253 @@
+# 👗 Sistema de Alquiler de Vestidos – Atelier
+
+Proyecto web full-stack para la gestión y reserva de vestidos.
+Arquitectura separada en:
+
+* **Backend:** Django + Django REST Framework
+* **Frontend:** React + Vite
+* **Base de datos:** SQLite (por defecto en desarrollo)
+
+---
+
+# 📦 1️⃣ Clonar el proyecto
+
+```bash
+git clone <URL_DEL_REPOSITORIO>
+cd PoyectoVestidos
+```
+
+---
+
+# 🐍 2️⃣ Inicializar el Backend (Django)
+
+## 📁 Ubicarse en la carpeta del backend
+
+```bash
+cd Atelier
+```
+
+## 🧪 Crear entorno virtual
+
+```bash
+python -m venv virtualEnv
+```
+
+## ▶️ Activar entorno virtual
+
+**Windows:**
+
+```bash
+virtualEnv\Scripts\activate
+```
+
+**Mac/Linux:**
+
+```bash
+source virtualEnv/bin/activate
+```
+
+---
+
+## 📥 Instalar dependencias
+
+```bash
+pip install -r requirements.txt
+```
+
+Si no existe `requirements.txt`, generarlo con:
+
+```bash
+pip freeze > requirements.txt
+```
+
+---
+
+## 🗄️ Ejecutar migraciones
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+---
+
+## 👤 Crear superusuario (opcional)
+
+```bash
+python manage.py createsuperuser
+```
+
+---
+
+## 🚀 Iniciar servidor backend
+
+```bash
+python manage.py runserver
+```
+
+Servidor disponible en:
+
+```
+http://127.0.0.1:8000/
+```
+
+API base:
+
+```
+http://127.0.0.1:8000/api/
+```
+
+---
+
+# ⚛️ 3️⃣ Inicializar el Frontend (React + Vite)
+
+## 📁 Ir a la carpeta frontend
+
+```bash
+cd ../frontend/frontend
+```
+
+---
+
+## 📥 Instalar dependencias
+
+```bash
+npm install
+```
+
+---
+
+## 🚀 Ejecutar servidor de desarrollo
+
+```bash
+npm run dev
+```
+
+Aplicación disponible en:
+
+```
+http://localhost:5173/
+```
+
+---
+
+# 🔄 4️⃣ Conexión Frontend ↔ Backend
+
+Verificar que en el frontend (axios o fetch) la URL base apunte a:
+
+```javascript
+http://127.0.0.1:8000/api/
+```
+
+Si hay problemas de CORS, asegurarse de que en Django esté instalado:
+
+```python
+django-cors-headers
+```
+
+Y configurado en `settings.py`.
+
+---
+
+# 🧹 5️⃣ Archivos que NO deben subirse a GitHub
+
+Agregar al `.gitignore`:
+
+```
+virtualEnv/
+node_modules/
+__pycache__/
+db.sqlite3
+.env
+```
+
+---
+
+# 📦 6️⃣ Reconstrucción en otra máquina
+
+## Backend
+
+```bash
+python -m venv virtualEnv
+virtualEnv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+## Frontend
+
+```bash
+npm install
+npm run dev
+```
+
+---
+
+# 🏗️ Estructura General del Proyecto
+
+```
+PoyectoVestidos/
+│
+├── Atelier/                # Backend Django
+│   ├── apps/
+│   ├── manage.py
+│   ├── requirements.txt
+│
+├── frontend/
+│   └── frontend/
+│       ├── src/
+│       ├── package.json
+│
+└── README.md
+```
+
+---
+
+# 🧪 Tecnologías Utilizadas
+
+### Backend
+
+* Django
+* Django REST Framework
+* SQLite
+* CORS Headers
+
+### Frontend
+
+* React
+* Vite
+* Axios
+* CSS
+
+---
+
+# 📌 Notas Importantes
+
+* El backend debe estar ejecutándose antes de usar el frontend.
+* Si cambias modelos, ejecutar nuevamente:
+
+  ```bash
+  python manage.py makemigrations
+  python manage.py migrate
+  ```
+* Si hay errores de dependencias en frontend:
+
+  ```bash
+  rm -rf node_modules package-lock.json
+  npm install
+  ```
+
+---
+
+# 🚀 Próximos pasos recomendados
+
+* Implementar autenticación JWT
+* Configurar variables de entorno (.env)
+* Preparar despliegue en Render / Railway
+* Dockerizar el proyecto
+
+---
+
+**Autor:** Proyecto Académico – Ingeniería de Sistemas
+**Estado:** En desarrollo
